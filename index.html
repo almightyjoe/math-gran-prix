@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Math Gran Prix</title>
-  <link rel="stylesheet" href="./styles.css?v=20260530-layout">
+  <link rel="stylesheet" href="./styles.css?v=20260629-multiplayer">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div>
+      <div class="title-block">
         <p class="eyebrow">Browser Racing Math Game</p>
         <h1>Math Gran Prix</h1>
       </div>
@@ -23,6 +23,13 @@
       </section>
       <div class="topbar-actions">
         <button id="new-race-btn" class="ghost-btn">New Race</button>
+        <button id="admin-toggle-btn" class="ghost-btn">Admin</button>
+      </div>
+      <div id="admin-panel" class="admin-panel topbar-admin" hidden>
+        <div class="setup-actions admin-actions">
+          <button id="randomize-track-btn" class="ghost-btn">Randomize Hazards</button>
+          <button id="close-race-btn" class="ghost-btn danger">Close Current Race</button>
+        </div>
       </div>
     </header>
 
@@ -30,13 +37,13 @@
       <section class="panel lobby-panel">
         <div class="panel-header">
           <h2>Race Lobby</h2>
-          <p>Create a race, invite players, and start when everyone is ready.</p>
+          <p>Create or join a remote multiplayer race — every connected browser stays in sync.</p>
         </div>
 
         <div class="lobby-grid">
           <label>
             <span>Player Name</span>
-            <input id="player-name" maxlength="18" spellcheck="false" value="Player 1">
+            <input id="player-name" maxlength="18" spellcheck="false" placeholder="Player name" autocomplete="nickname">
           </label>
           <label>
             <span>Race Code</span>
@@ -47,7 +54,16 @@
         <div class="setup-actions">
           <button id="create-race-btn" class="primary-btn">Create Race</button>
           <button id="join-race-btn" class="ghost-btn">Join Race</button>
-          <button id="ready-race-btn" class="ghost-btn">Ready</button>
+        </div>
+
+        <div class="theme-picker" aria-label="Display theme">
+          <span>Display Theme</span>
+          <div class="theme-options">
+            <button type="button" class="theme-choice" data-theme-choice="sand">Light</button>
+            <button type="button" class="theme-choice" data-theme-choice="midnight">Dark</button>
+            <button type="button" class="theme-choice" data-theme-choice="forest">Forest</button>
+            <button type="button" class="theme-choice" data-theme-choice="sunset">Sunset</button>
+          </div>
         </div>
 
         <div class="lobby-summary">
@@ -89,9 +105,10 @@
           <label>
             <span>Theme</span>
             <select id="theme-select">
-              <option value="sand">Sand</option>
-              <option value="midnight">Midnight</option>
-              <option value="forest">Forest</option>
+              <option value="sand">Light Mode</option>
+              <option value="midnight">Dark Mode</option>
+              <option value="forest">Forest Mode</option>
+              <option value="sunset">Sunset Mode</option>
             </select>
           </label>
         </div>
@@ -100,14 +117,13 @@
 
         <div class="setup-actions">
           <button id="start-race-btn" class="primary-btn">Start Race</button>
-          <button id="randomize-track-btn" class="ghost-btn">Randomize Hazards</button>
         </div>
       </section>
 
       <section class="panel board-panel">
         <div class="panel-header">
           <h2>Track View</h2>
-          <p>Pick a distance, solve the question, and race through hazards.</p>
+          <p>Pick a distance, solve the math question, and race through hazards.</p>
         </div>
         <div id="board-stage" class="board-stage"></div>
         <section class="map-hazard-panel">
@@ -137,6 +153,13 @@
           </div>
           <div id="results-body" class="results-body"></div>
         </section>
+
+        <section class="panel activity-panel">
+          <div class="panel-header compact">
+            <h2>Race Feed</h2>
+          </div>
+          <div id="activity-feed" class="activity-feed"></div>
+        </section>
       </aside>
     </main>
   </div>
@@ -165,6 +188,6 @@
     </div>
   </template>
 
-  <script src="./app.js?v=20260530-layout"></script>
+  <script src="./app.js?v=20260629-multiplayer"></script>
 </body>
 </html>

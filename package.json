@@ -1,0 +1,14 @@
+{
+  "name": "math-gran-prix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser racing math game with real-time cross-device multiplayer lobby server.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
